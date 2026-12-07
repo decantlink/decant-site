@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: 'en' | 'pt';
+  version: string;
+  current: boolean;
+}
+const { lang, version, current } = Astro.props;
+
+const all = await getCollection('privacy');
+const entry = all.find((e) => e.data.lang === lang && e.data.version === version);
+if (!entry) throw new Error(`No ${lang} policy for ${version}`);
+const { Content } = await render(entry);
+
+const prefix = (l: string) => (l === 'pt' ? '/pt/privacy' : '/privacy');
+const otherLang = lang === 'en' ? 'pt' : 'en';
+const hasOther = all.some((e) => e.data.lang === otherLang && e.data.version === version);
+const switchHref = hasOther ? prefix(otherLang) + (current ? '' : `/${version}`) : undefined;
+
+const notice =
+  lang === 'pt'
+    ? 'Rascunho: este texto ainda não foi revisto por um jurista nem aprovado. Os campos entre [parênteses retos] são marcadores por preencher.'
+    : 'Draft: this text has not been reviewed by a lawyer or approved. Text in [square brackets] is a placeholder or unconfirmed.';
+const dated = lang === 'pt' ? `Versão de ${version}.` : `Version of ${version}.`;
+const title = lang === 'pt' ? 'Política de privacidade do Decant' : 'Decant privacy policy';
+---
+<Base title={title} lang={lang} switchHref={switchHref}>
+  {entry.data.draft && <p class="notice" role="note">{notice}</p>}
+  {!current && <p class="notice" role="note">{dated}</p>}
+  <Content />
+</Base>

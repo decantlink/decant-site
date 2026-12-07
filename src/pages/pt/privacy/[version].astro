@@ -1,0 +1,10 @@
+---
+import PolicyPage from '../../../components/PolicyPage.astro';
+import { versions } from '../../../lib/policy';
+
+export async function getStaticPaths() {
+  return (await versions('pt')).map((version) => ({ params: { version } }));
+}
+const { version } = Astro.params;
+---
+<PolicyPage lang="pt" version={version!} current={false} />

@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.astro/
+dist/
+.env
+.env.*
+*.log
+.DS_Store

@@ -1,0 +1,33 @@
+---
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  lang?: 'en' | 'pt';
+  switchHref?: string;
+}
+const { title, lang = 'en', switchHref } = Astro.props;
+const other = lang === 'en' ? { label: 'Português', code: 'pt-PT' } : { label: 'English', code: 'en' };
+---
+<!doctype html>
+<html lang={lang === 'pt' ? 'pt-PT' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/">Decant</a>
+        <a href="/privacy">{lang === 'pt' ? 'Privacidade' : 'Privacy'}</a>
+        {switchHref && <a href={switchHref} lang={other.code} hreflang={other.code}>{other.label}</a>}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <a href="https://github.com/decantlink">github.com/decantlink</a>
+    </footer>
+  </body>
+</html>
