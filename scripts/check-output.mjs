@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 const banned = [
   [/<script/i, 'script tag'],
+  [/<!--/, 'HTML comment'],
   [/<(iframe|embed|object)\b/i, 'embed'],
   [/\b(src|srcset|data)=["']?(https?:)?\/\//i, 'external src'],
   [/<link[^>]+href=["']?(https?:)?\/\//i, 'external link tag'],

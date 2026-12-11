@@ -22,6 +22,7 @@ const other = lang === 'en' ? { label: 'Português', code: 'pt-PT' } : { label: 
       <nav>
         <a href="/">Decant</a>
         <a href="/privacy">{lang === 'pt' ? 'Privacidade' : 'Privacy'}</a>
+        <a href={lang === 'pt' ? '/pt/support' : '/support'}>{lang === 'pt' ? 'Apoio' : 'Support'}</a>
         {switchHref && <a href={switchHref} lang={other.code} hreflang={other.code}>{other.label}</a>}
       </nav>
     </header>

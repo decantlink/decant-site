@@ -11,4 +11,12 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { privacy };
+const support = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/support' }),
+  schema: z.object({
+    lang: z.enum(['en', 'pt']),
+    draft: z.boolean(),
+  }),
+});
+
+export const collections = { privacy, support };
